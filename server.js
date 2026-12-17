@@ -1,12 +1,10 @@
-import auth0 from 'auth0';
+import { AuthenticationClient } from 'auth0';
 import jwt from 'jsonwebtoken';
 import jwksClient from 'jwks-rsa';
 
 import debug from 'debug';
 
 const log = debug('@tridnguyen/auth');
-
-const { AuthenticationClient } = auth0;
 
 const AUTH0_DOMAIN = 'tridnguyen.auth0.com';
 
@@ -18,8 +16,10 @@ var client = jwksClient({
 
 function getKey(header, callback){
   client.getSigningKey(header.kid, function(err, key) {
-    var signingKey = key.publicKey || key.rsaPublicKey;
-    callback(null, signingKey);
+    if (err) {
+      return callback(err);
+    }
+    callback(null, key.getPublicKey());
   });
 }
 
@@ -52,12 +52,13 @@ export async function getToken(options) {
   log('Getting client credentials grant access token');
   const auth0 = new AuthenticationClient({
     domain: AUTH0_DOMAIN,
-    ...options,
+    clientId: options.clientId,
+    clientSecret: options.clientSecret,
   });
-  const response = await auth0.clientCredentialsGrant({
+  const { data } = await auth0.oauth.clientCredentialsGrant({
     audience: options.audience,
   });
-  token = response.access_token;
+  token = data.access_token;
 
-  return response.access_token;
+  return data.access_token;
 }
