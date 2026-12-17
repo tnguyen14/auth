@@ -1,4 +1,4 @@
-import { AuthenticationClient } from 'auth0';
+import { AuthClient } from '@auth0/auth0-auth-js';
 import jwt from 'jsonwebtoken';
 import jwksClient from 'jwks-rsa';
 
@@ -50,15 +50,15 @@ export async function getToken(options) {
     }
   }
   log('Getting client credentials grant access token');
-  const auth0 = new AuthenticationClient({
+  const auth0 = new AuthClient({
     domain: AUTH0_DOMAIN,
     clientId: options.clientId,
     clientSecret: options.clientSecret,
   });
-  const { data } = await auth0.oauth.clientCredentialsGrant({
+  const response = await auth0.getTokenByClientCredentials({
     audience: options.audience,
   });
-  token = data.access_token;
+  token = response.accessToken;
 
-  return data.access_token;
+  return response.accessToken;
 }
