@@ -48,10 +48,10 @@
     ]
   },
   "dependencies": {
+    "@auth0/auth0-auth-js": "^1.19.0",
     "@auth0/auth0-spa-js": "^2.1.2",
-    "auth0": "^2.35.1",
     "debug": "^4.3.1",
-    "jsonwebtoken": "^8.5.1",
-    "jwks-rsa": "^1.12.3"
+    "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^4.1.0"
   }
 }
