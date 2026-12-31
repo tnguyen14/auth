@@ -9,7 +9,9 @@ export default async function createAuth(options) {
     clientId: options.clientId,
     cacheLocation: 'localstorage',
     useRefreshTokens: true,
-    useRefreshTokensFallback: true,
+    // The fallback uses a hidden iframe. If that fails, for example because the
+    // browser blocks third-party cookies, the SDK clears all cached tokens.
+    useRefreshTokensFallback: options.useRefreshTokensFallback ?? true,
     authorizationParams: {
       ...options.authorizationParams
     }
